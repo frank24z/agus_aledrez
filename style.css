@@ -1,0 +1,218 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: #222;
+  color: white;
+}
+
+h1 {
+  margin-top: 20px;
+}
+
+#menu {
+  margin: 20px;
+}
+
+#zonaJuego {
+  position: relative;
+  width: 700px;
+  margin: 20px auto;
+}
+
+#tablero {
+  width: 480px;
+  height: 480px;
+  margin: 20px auto;
+  display: grid;
+  grid-template-columns: repeat(8, 60px);
+  grid-template-rows: repeat(8, 60px);
+  border: 4px solid white;
+  transition: transform 0.4s, opacity 0.4s;
+}
+
+.casilla {
+  width: 60px;
+  height: 60px;
+  font-size: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.pieza-negra {
+  color: #111;
+  text-shadow: 1px 1px 2px white;
+}
+
+.pieza-blanca {
+  color: white;
+  text-shadow: 2px 2px 3px black;
+}
+
+.blanca {
+  background: #f0d9b5;
+}
+
+.negra {
+  background: #b58863;
+}
+
+.seleccionada {
+  outline: 4px solid yellow;
+}
+
+button {
+  padding: 12px 20px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 8px;
+  background: #ffd166;
+}
+
+button:hover {
+  background: #ffb703;
+}
+
+.oculto {
+  display: none;
+}
+
+#ruleta {
+  margin: 20px auto;
+}
+
+#ruletaCirculo {
+  width: 170px;
+  height: 170px;
+  margin: 15px auto;
+  border-radius: 50%;
+  border: 8px solid #ffd166;
+  background: linear-gradient(90deg, white 50%, #111 50%);
+  color: #ffd166;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 55px;
+  font-weight: bold;
+  box-shadow: 0 0 25px #ffd166;
+}
+
+.girando {
+  animation: girarRuleta 0.25s linear infinite;
+}
+
+@keyframes girarRuleta {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#resultadoRuleta {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* MANOS DE DERROTA */
+.mano {
+  position: absolute;
+  top: 190px;
+  font-size: 90px;
+  z-index: 10;
+}
+
+#manoBlanca {
+  left: -120px;
+}
+
+#manoNegra {
+  right: -120px;
+}
+
+.mano-blanca {
+  color: white;
+  text-shadow: 2px 2px 5px black;
+}
+
+.mano-negra {
+  color: #111;
+  text-shadow: 1px 1px 5px white;
+}
+
+.mano-blanca-ataca {
+  display: block;
+  animation: manoBlancaGolpea 1.2s forwards;
+}
+
+.mano-negra-ataca {
+  display: block;
+  animation: manoNegraGolpea 1.2s forwards;
+}
+
+@keyframes manoBlancaGolpea {
+  0% {
+    left: -120px;
+    transform: rotate(0deg) scale(1);
+  }
+
+  50% {
+    left: 250px;
+    transform: rotate(25deg) scale(1.3);
+  }
+
+  100% {
+    left: 250px;
+    transform: rotate(-15deg) scale(1.2);
+  }
+}
+
+@keyframes manoNegraGolpea {
+  0% {
+    right: -120px;
+    transform: rotate(0deg) scale(1);
+  }
+
+  50% {
+    right: 250px;
+    transform: rotate(-25deg) scale(1.3);
+  }
+
+  100% {
+    right: 250px;
+    transform: rotate(15deg) scale(1.2);
+  }
+}
+
+.tablero-roto {
+  animation: romperTablero 1.3s forwards;
+}
+
+@keyframes romperTablero {
+  0% {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+
+  25% {
+    transform: rotate(4deg) scale(1.02);
+  }
+
+  50% {
+    transform: rotate(-8deg) scale(0.9);
+  }
+
+  75% {
+    transform: rotate(12deg) scale(0.7);
+  }
+
+  100% {
+    transform: rotate(-25deg) scale(0.25);
+    opacity: 0.1;
+  }
+}

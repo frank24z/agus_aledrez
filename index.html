@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ajedrez vs Computador</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>♟️ Ajedrez vs Computador</h1>
+
+  <div id="menu">
+    <h2>Elige dificultad</h2>
+    <button onclick="empezarJuego('facil')">Fácil</button>
+    <button onclick="empezarJuego('medio')">Medio</button>
+    <button onclick="empezarJuego('dificil')">Difícil</button>
+  </div>
+
+  <div id="ruleta" class="oculto">
+    <h2>Ruleta de color</h2>
+    <div id="ruletaCirculo">?</div>
+    <p id="resultadoRuleta">Girando...</p>
+  </div>
+
+  <p id="turno">Elige dificultad para comenzar.</p>
+
+  <div id="zonaJuego">
+    <div id="manoBlanca" class="mano oculto">✊</div>
+    <div id="tablero"></div>
+    <div id="manoNegra" class="mano oculto">✊</div>
+  </div>
+
+  <button onclick="reiniciar()">Reiniciar</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
